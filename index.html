@@ -52,7 +52,9 @@
  #print-report h1{font-size:20pt;color:#123b52;margin:0 0 9pt}
  #print-notice{border:1pt solid #555;border-left:4pt solid #123b52;padding:8pt;margin:0 0 12pt;white-space:pre-wrap}
  #print-notice[data-urgent="true"]{border-left-color:#991b1b;color:#711717}
- #print-summary{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;border-top:1pt solid #777;padding-top:8pt;margin:0}
+ #print-summary{margin:0;gap:7pt}
+ .sb-card,.sb-urgency,.sb-chips li,.sb-letter,.sb-demo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sb-card,.sb-urgency{break-inside:avoid}
  #print-report small{display:block;margin-top:12pt;color:#333}
 }
 .muted{color:#506879}
@@ -73,6 +75,43 @@ input:invalid{border-color:#b91c1c;background:#fff5f5}
 .sbar-tip{border-left:3px solid #c58a12;background:#fff9e8;padding:.35rem .6rem;font-size:.95rem}
 .sbar-cards small{display:block;margin-top:.4rem}
 .sbar-points{margin:10px 0 0;padding:0 14px 12px 2.2rem}
+
+label[hidden]{display:none}
+.consult-box{grid-column:1/-1;border:1px solid #b9cedb;border-left:4px solid #123b52;border-radius:10px;background:#f4f9fb;padding:12px 14px}
+.consult-box h3{margin:0 0 4px;color:#123b52}
+.consult-box p{margin:0 0 8px}
+select:disabled{background:#eef2f5;color:#506879}
+.sb-caption{margin:1rem 0 .3rem;font-weight:650}
+.sb-view{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.8rem 0}
+.sb-view[hidden]{display:none}
+.sb-view[data-stale=true]{opacity:.5}
+.sb-view>*{grid-column:1/-1;margin:0}
+.sb-view>.sb-card[data-part=S],.sb-view>.sb-card[data-part=B]{grid-column:auto}
+.sb-demo{font-weight:750;color:#634407;background:#f9ebc2;border-radius:7px;padding:4px 10px}
+.sb-urgency{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-radius:10px;border-left:8px solid #6b8798;padding:12px 14px;background:#e7eef3;color:#173047}
+.sb-urgency[data-level=red]{background:#fee2e2;color:#991b1b;border-color:#b91c1c}
+.sb-urgency[data-level=amber]{background:#fff2cd;color:#805100;border-color:#c58a12}
+.sb-level{font-size:1.3rem;line-height:1.2}
+.sb-msg{font-weight:650}
+.sb-urgency .sb-chips{flex-basis:100%;margin-top:4px}
+.sb-card{border:1px solid #c5d6df;border-top:4px solid #17677a;border-radius:10px;background:#fff;padding:10px 14px 12px}
+.sb-card[data-part=R]{border-top-color:#123b52;background:#f4f9fb}
+.sb-card h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:1.05rem;color:#123b52}
+.sb-card h3 small{font-weight:400}
+.sb-letter{display:inline-grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:50%;background:#123b52;color:#fff;font-weight:750;font-size:1.1rem}
+.sb-row{display:grid;grid-template-columns:9.5em 1fr;gap:2px 12px;align-items:start;padding:6px 0;border-top:1px solid #e6eef2}
+.sb-card h3+.sb-row{border-top:0}
+.sb-label{color:#506879;font-size:.92rem;font-weight:650}
+.sb-value{overflow-wrap:anywhere}
+.sb-row[data-key] .sb-value{font-weight:750;font-size:1.08rem;color:#123b52}
+.sb-row .sb-value.sb-empty{justify-self:start;border:1px dashed #c9a85a;border-radius:6px;padding:0 8px;color:#805100;font-size:.9rem;font-weight:400}
+.sb-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sb-chips li{margin:0;border:1px solid #c5d6df;border-radius:7px;padding:1px 9px;background:#f4f8fa;color:#173047;font-weight:650}
+.sb-chips li.sb-alert{background:#fee2e2;border-color:#b91c1c;color:#991b1b}
+.sb-chips li.sb-empty{background:transparent;border-style:dashed;border-color:#c9a85a;color:#805100;font-weight:400}
+.sb-urgency[data-level=red] .sb-chips li{background:#fff;border-color:#b91c1c;color:#991b1b}
+.sb-note{margin:8px 0 0;font-weight:650}
+@media(max-width:640px){.sb-view{grid-template-columns:1fr}.sb-row{grid-template-columns:1fr}}
 
 /* mind map */
 #mindmap-section h2{margin-top:0}
@@ -192,7 +231,7 @@ button.mm-go{min-height:0;font-size:.9rem;padding:5px 12px;border-radius:7px;whi
 <li><span class="sbar-letter" aria-hidden="true">S</span><h3>Situation｜現況</h3><p><strong>現在發生什麼事。</strong>先報自己的身分與單位，再說病人目前的主要問題、發生時間與急迫程度。</p><p class="sbar-tip">重點：第一句就說出最擔心的事，不要從入院經過講起。</p><small>對應欄位：主要問題／發生時間；急迫性由本頁帶入。</small></li>
 <li><span class="sbar-letter" aria-hidden="true">B</span><h3>Background｜背景</h3><p><strong>與這個問題有關的來龍去脈。</strong>手術名稱與術後天數、相關病史、目前用藥與過敏、近期的重要變化。</p><p class="sbar-tip">重點：只講與此次問題相關的背景，其餘等對方問再補充。</p><small>對應欄位：手術名稱／術後天數、相關病史及藥物。</small></li>
 <li><span class="sbar-letter" aria-hidden="true">A</span><h3>Assessment｜評估</h3><p><strong>你看到什麼、怎麼判斷。</strong>最新與前次生命徵象、檢驗結果及趨勢、紅旗、已做的處置與病人反應，再說出你的判斷或擔心。</p><p class="sbar-tip">重點：數字要帶時間與趨勢；原因不明也可以直說「原因未明，但病人正在惡化」。</p><small>對應欄位：生命徵象、檢驗結果及趨勢、已執行處置及反應。</small></li>
-<li><span class="sbar-letter" aria-hidden="true">R</span><h3>Recommendation｜建議</h3><p><strong>你需要對方做什麼。</strong>明確提出請求與期望時限，例如請立即到床邊評估；確認等待期間要做什麼、什麼情況要再回報。</p><p class="sbar-tip">重點：口頭醫囑要複誦確認，並記錄通報時間與對象。</p><small>對應欄位：希望會診協助的問題。</small></li>
+<li><span class="sbar-letter" aria-hidden="true">R</span><h3>Recommendation｜建議</h3><p><strong>你需要對方做什麼。</strong>明確提出請求與期望時限，例如請立即到床邊評估；確認等待期間要做什麼、什麼情況要再回報。</p><p class="sbar-tip">重點：口頭醫囑要複誦確認，並記錄通報時間與對象。</p><small>對應欄位：會診科別、會診目的、補充說明。</small></li>
 </ol>
 <ul class="sbar-points">
 <li><strong>聯絡前先備妥：</strong>最新與前次生命徵象、相關檢驗、目前用藥、輸出入量及已做處置。</li>
@@ -201,10 +240,12 @@ button.mm-go{min-height:0;font-size:.9rem;padding:5px 12px;border-radius:7px;whi
 <li><strong>結束前確認：</strong>複誦對方的指示，確認下一步、負責的人與再評估時間。</li>
 </ul>
 </details>
-<div class="grid"><label>手術名稱／術後天數<input id="operation"></label><label>主要問題／發生時間<input id="problem"></label><label>相關病史及藥物<textarea id="history"></textarea></label><label>檢驗結果及趨勢<textarea id="labs"></textarea></label><label>已執行處置及反應<textarea id="done"></textarea></label><label>希望會診協助的問題<textarea id="request"></textarea></label></div><button type="button" id="generate">產生 SBAR</button><button type="button" id="copy" class="secondary">複製摘要</button><button type="button" id="print-sbar" class="secondary">列印</button><button type="button" id="reset" class="secondary">清除全部資料</button><p id="summary-state" role="status">請先產生 SBAR 摘要。</p><textarea id="output" aria-label="SBAR 摘要" aria-describedby="summary-state"></textarea><small id="copymsg"></small></section><section><h2>4. 參考指引與版本限制</h2><ul><li><a href="https://doi.org/10.2337/dc26-s016" target="_blank" rel="noopener">ADA 2026：住院糖尿病照護</a></li><li><a href="https://www.nice.org.uk/guidance/cg169" target="_blank" rel="noopener">NICE：AKI（CG169 歷史入口；現行 NG148）</a> ／ <a href="https://www.nice.org.uk/guidance/ng148" target="_blank" rel="noopener">NG148</a></li><li><a href="https://guidelines.ukkidney.org/hyperkalaemia/" target="_blank" rel="noopener">UKKA：高血鉀指引</a></li><li><a href="https://survivingsepsis.org/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines" target="_blank" rel="noopener">SSC 2026：敗血症</a></li><li><a href="https://www.nice.org.uk/guidance/CG50/chapter/recommendations" target="_blank" rel="noopener">NICE CG50：住院病人惡化辨識</a></li><li><a href="https://www.resus.org.uk/library/abcde-approach" target="_blank" rel="noopener">Resuscitation Council UK：ABCDE 標準流程</a></li><li><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/" target="_blank" rel="noopener">AHA 2025：成人基本救命術</a></li><li><a href="https://www.nice.org.uk/guidance/cg174/chapter/Recommendations" target="_blank" rel="noopener">NICE CG174：成人住院靜脈輸液與重評估</a></li><li><a href="https://doi.org/10.1161/STR.0000000000000513" target="_blank" rel="noopener">AHA／ASA 2026：急性缺血性中風初始評估</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15558774/" target="_blank" rel="noopener">MAP 估算法與限制</a></li><li><a href="https://professional.heart.org/en/science-news/2021-guideline-for-the-evaluation-and-diagnosis-of-chest-pain" target="_blank" rel="noopener">AHA／ACC：急性胸痛評估</a></li><li><a href="https://www.nice.org.uk/guidance/ng158/chapter/recommendations" target="_blank" rel="noopener">NICE NG158：疑似靜脈血栓與肺栓塞</a></li><li><a href="https://www.nice.org.uk/guidance/cg103/chapter/Recommendations" target="_blank" rel="noopener">NICE CG103：譫妄辨識與評估</a></li></ul>本版紅旗為保守的教育性提示，非 NEWS2 計算器；未驗證敏感度或特異度，不能排除重症。各模組尚待相關專科與院內授權流程審核。</section></main><footer>Clinical Navigator · 2026-12-01 · Prototype v0.2</footer><article id="print-report" aria-label="SBAR 列印摘要">
+<div class="grid"><label>手術名稱／術後天數<input id="operation"></label><label>主要問題／發生時間<input id="problem"></label><label>相關病史及藥物<textarea id="history"></textarea></label><label>檢驗結果及趨勢<textarea id="labs"></textarea></label><label>已執行處置及反應<textarea id="done"></textarea></label><div class="consult-box"><h3>會診科別與目的</h3>
+<p class="muted"><span id="consult-suggest"></span>也可另選其他科別。建議科別的會診目的由清單選擇，確保兩者對應；另選的科別須自行填寫目的。更換科別後須重新確認目的。</p>
+<div class="grid"><label>會診科別<select id="consult-spec"></select></label><label id="consult-other-wrap" hidden>其他科別名稱<input id="consult-spec-other"></label><label>會診目的（依所選科別）<select id="consult-purpose"></select></label><label><span id="request-label">補充說明（選填）</span><textarea id="request"></textarea></label></div></div></div><button type="button" id="generate">產生 SBAR</button><button type="button" id="copy" class="secondary">複製摘要</button><button type="button" id="print-sbar" class="secondary">列印</button><button type="button" id="reset" class="secondary">清除全部資料</button><p id="summary-state" role="status">請先產生 SBAR 摘要。</p><div id="sbar-preview" class="sb-view" aria-label="SBAR 摘要預覽" hidden></div><p id="sbar-caption" class="sb-caption" hidden>文字版（可編輯；上方預覽會同步更新，複製與列印以此內容為準）</p><textarea id="output" aria-label="SBAR 摘要" aria-describedby="summary-state"></textarea><small id="copymsg"></small></section><section><h2>4. 參考指引與版本限制</h2><ul><li><a href="https://doi.org/10.2337/dc26-s016" target="_blank" rel="noopener">ADA 2026：住院糖尿病照護</a></li><li><a href="https://www.nice.org.uk/guidance/cg169" target="_blank" rel="noopener">NICE：AKI（CG169 歷史入口；現行 NG148）</a> ／ <a href="https://www.nice.org.uk/guidance/ng148" target="_blank" rel="noopener">NG148</a></li><li><a href="https://guidelines.ukkidney.org/hyperkalaemia/" target="_blank" rel="noopener">UKKA：高血鉀指引</a></li><li><a href="https://survivingsepsis.org/guidelines-and-resources/surviving-sepsis-campaign-adult-guidelines" target="_blank" rel="noopener">SSC 2026：敗血症</a></li><li><a href="https://www.nice.org.uk/guidance/CG50/chapter/recommendations" target="_blank" rel="noopener">NICE CG50：住院病人惡化辨識</a></li><li><a href="https://www.resus.org.uk/library/abcde-approach" target="_blank" rel="noopener">Resuscitation Council UK：ABCDE 標準流程</a></li><li><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/" target="_blank" rel="noopener">AHA 2025：成人基本救命術</a></li><li><a href="https://www.nice.org.uk/guidance/cg174/chapter/Recommendations" target="_blank" rel="noopener">NICE CG174：成人住院靜脈輸液與重評估</a></li><li><a href="https://doi.org/10.1161/STR.0000000000000513" target="_blank" rel="noopener">AHA／ASA 2026：急性缺血性中風初始評估</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/15558774/" target="_blank" rel="noopener">MAP 估算法與限制</a></li><li><a href="https://professional.heart.org/en/science-news/2021-guideline-for-the-evaluation-and-diagnosis-of-chest-pain" target="_blank" rel="noopener">AHA／ACC：急性胸痛評估</a></li><li><a href="https://www.nice.org.uk/guidance/ng158/chapter/recommendations" target="_blank" rel="noopener">NICE NG158：疑似靜脈血栓與肺栓塞</a></li><li><a href="https://www.nice.org.uk/guidance/cg103/chapter/Recommendations" target="_blank" rel="noopener">NICE CG103：譫妄辨識與評估</a></li></ul>本版紅旗為保守的教育性提示，非 NEWS2 計算器；未驗證敏感度或特異度，不能排除重症。各模組尚待相關專科與院內授權流程審核。</section></main><footer>Clinical Navigator · 2026-12-01 · Prototype v0.2</footer><article id="print-report" aria-label="SBAR 列印摘要">
  <h1>外科 NP｜SBAR 會診摘要</h1>
  <p id="print-notice"></p><p id="print-mode" hidden></p>
- <pre id="print-summary" hidden></pre>
+ <div id="print-summary" class="sb-view" hidden></div>
  <small>教育與會診輔助；非醫囑。危急情況先依院內緊急流程通知，不等待表單。</small>
 </article><script>
 const M=[
@@ -221,6 +262,7 @@ const M=[
 ['意識改變與譫妄','神經內科／一般內科','新發局部神經缺損|急性意識下降、抽搐或無法保護呼吸道','基準認知、發作時間及波動|床邊血糖、氧合、藥物|4AT／CAM 結果（下方可點開評估提示）、尿滯留、疼痛','譫妄／藥物作用|低血糖、低氧、電解質|中風、感染、癲癇','先 ABC 及床邊血糖|疑中風啟動院內流程|檢查可逆病因，非藥物譫妄照護','急性意識改變立即醫師評估；穩定譫妄再安排會診。','高齡術後夜間混亂、注意力下降。','評估譫妄及可逆原因，排除急症。'],
 ['術後貧血與出血','外科優先／血液科','活動性出血或血流動力學不穩|貧血伴缺血症狀或呼吸窘迫','Hb 趨勢、引流、傷口、糞便|抗凝及抗血小板藥|PLT、PT/INR、aPTT、輸液','手術出血／隱匿性出血|稀釋性貧血|溶血或造血不足','出血疑慮先通知外科醫師|依醫囑複驗 CBC、凝血及備血|輸血依症狀、活動性出血及共病個別化','進行性 Hb 下降或出血立即外科評估。','術後 Hb 11→7.2，心跳加速，引流血性增加。','優先排除活動性出血，不以單一 Hb 決定處置。']];
 const $=id=>document.getElementById(id);let idx=0;const vital=[['sbp','SBP (mmHg)',20,300],['dbp','DBP 舒張壓 (mmHg)',1,249],['map','實測 MAP (mmHg，可留空)',10,250],['hr','HR (/min)',10,300],['rr','RR (/min)',1,100],['spo','SpO2 (%)',1,100],['temp','體溫 (°C)',25,45]];const followupLinks=[[["DKA-HHS/","DKA／HHS 處置導航","疑似高血糖急症並已啟動院內流程：供團隊核對診斷、序列檢驗與療效追蹤，不適用單純低血糖。"]],[["AKI/","AKI 急性腎損傷臨床導航","確認 Cr 與尿量趨勢、AKI 分期與病因，並核對何時需腎臟科或透析評估。"]],[["hyponatremia/","低血鈉診斷與治療流程","低鈉：依症狀、滲透壓與體液狀態整理病因及後續監測。"],["hypernatremia-/","高血鈉診療指引","高鈉：供團隊評估水分缺失、補液計畫與矯正後監測。"]],[["hypokalemia/","低血鉀症引導決策台","低鉀：核對 ECG、Mg、腎功能、失鉀原因與監測；此工具不適用高鉀。"]],[["AKI-CRRT/#s2","AKI 處置與腎臟保護","限合併 AKI 或持續少尿：核對灌流、體液狀態與腎臟保護，不作為通用輸液處方。"]],[["ventilator-navigator/#abg","呼吸器設定導航｜血氣與通氣","限已使用侵入性呼吸器：協助團隊比對血氣與目前呼吸器設定。"],["AKI-CRRT/#s3","腎臟替代治療｜時機與模式","限合併 AKI 的嚴重或難治性代謝性酸中毒：協助腎臟科核對 RRT 評估，不延後緊急處置。"]],[["cardiogenic-shock/","心因性休克｜SCAI 分期","限醫療團隊懷疑心因性休克：協助分期及重評；不適用單純高血壓，也不替代初始休克分流。"]],[],[["NIRS/","NIRS｜非侵襲性呼吸支持導航","成人急性低血氧或呼吸窘迫：先依院內流程求援，排除需立即處理氣道，再供團隊比較一般氧療、HFNC、CPAP 或雙水平 NIV。"],["pul-emboli-icu/","肺栓塞風險分層","限已進入肺栓塞診療流程：由團隊核對血流動力學與出血風險，不用此工具排除肺栓塞。"]],[["sepsis-hour-1/","Sepsis Hour-1 導航","已啟動院內敗血症流程後：核對乳酸、培養、已執行處置及事件時間；輸液及用藥由團隊按病況決定。"]],[["ICU-sedation-PADIS/#tool","PADIS 床邊評估｜CAM-ICU","限加護病房：進入譫妄頁籤做 CAM-ICU；一般病房的 4AT／CAM 仍在本頁。"],["AIS-tPA/#tool","急性缺血性腦中風決策支援","有新發局部神經缺損時先啟動中風流程，再供團隊核對發作時窗與影像資料。"],["status-epilepticus/#tool","重積性癲癇時間軸","持續或反覆發作且未恢復時，先依院內流程求援，再供團隊記錄發作及處置時間。"]],[["UGIBleeding/","上消化道出血風險分級","限疑似上消化道出血，例如吐血或黑便；不適用一般術後傷口出血。"],["Transfusion-MSBOS-/#guide","輸血與備血決策輔助","先啟動院內出血流程，再供團隊核對血品與備血；活動性出血不能只看單次 Hb。"]]];const preconsultSteps=[["立即測床邊血糖與確認意識、吞嚥。有低血糖就啟動院內低血糖流程；無法安全吞嚥或意識不清時，勿口服。","依院內流程處置後約 15 分鐘複測血糖，記錄時間與反應；疑 DKA／HHS 時立即通知醫師，依醫囑協助血酮、血氣及電解質檢查。","不要等會診才開始處理低血糖；不要只因血糖不高而排除 DKA。"],["確認尿量是否確實下降、留置管是否折彎及尿袋位置；同時看血壓、灌流、傷口及引流。","每小時記錄尿量與 I/O，備妥基準和當次 Cr、K。無尿伴惡化、危急高鉀、肺水腫或呼吸窘迫時立即啟動院內流程。","不自行沖洗或拔換導尿管；不把少尿一律當作缺水而補液。"],["若抽搐或急性意識改變，立即求援、保護氣道、做床邊血糖；記錄症狀開始時間。","提供 Na 趨勢、血糖、輸液紀錄與最後正常時間；依醫囑複驗並追蹤神經狀態。","勿自行給高張鹽水、快速輸注自由水或改變鈉矯正速度。"],["有不穩定心律或危急鉀異常，立即通知醫師；依院內流程接上心律監測，協助取得 12 導程 ECG。","回報 K、採檢時間及溶血註記、Cr、尿量與補鉀／用藥；依醫囑複驗與追蹤 ECG。","不要等複驗才通報危急高鉀；不要自行靜脈推注鉀或啟動降鉀藥物。"],["有呼吸窘迫或低灌流先求援。檢視呼吸、氧合與灌流，核對目前輸液與近期快速輸入。","回報 I/O、體重、漏失／引流、氧氣裝置及反應；若依醫囑給液，依院內流程重評灌流與有無肺水腫。","不用單一水腫、少尿或 MAP 決定大量補液或給利尿劑。"],["先確認氣道、呼吸功及灌流；通氣惡化、低灌流或意識下降立即求援。","核對血氣時間及檢體是動脈或靜脈，回報 pH、PaCO₂ 或相應檢體 PCO₂、HCO₃⁻、lactate 及其趨勢。","勿依單一 pH 自行給碳酸氫鈉或調整呼吸器。"],["血壓異常先看意識與灌流；在不延誤求援下重測正確袖帶的血壓。低灌流查出血，胸痛／神經缺損／肺水腫立即通報。","記錄 BP、MAP 來源、脈搏及時間；回報傷口／引流、尿量、症狀及用藥。","勿僅因單次血壓高就快速降壓；勿僅因一個低值就自行大量補液。"],["新發疑似缺血胸痛或不穩定心律立即通知；依流程協助心律監測及 12 導程 ECG。","記錄症狀開始與持續時間、生命徵象、ECG、手術與出血情況；若惡化，立刻重新分流。","不等 troponin 才通報；術後不自行啟動抗凝、抗血小板或抗心律不整藥。"],["急性窘迫、氧氣需求快速上升或氣道有疑慮，立即呼援；依授權協助氧療與監測。","回報 SpO₂、呼吸速率／呼吸功、當前氧氣裝置與流量、意識和近期鎮靜用藥；記錄調整後反應。","不要等影像或血氣才通報，也不要讓不穩定病人無監測轉送。"],["疑似感染合併低血壓、意識改變、少尿或其他器官惡化，立即啟動院內敗血症／急救流程，不等例行會診。","回報感染來源線索、生命徵象、尿量、近期抗生素與過敏史；依醫囑協助乳酸、培養與治療，採檢不得延誤必要抗生素。","不要等發燒、培養或單一檢驗證實才升級；不自行決定輸液量、抗生素或升壓藥。"],["先看氣道、呼吸、循環並測床邊血糖；新發局部神經缺損立即啟動中風流程，記錄最後正常時間。","提供和平時的差異、症狀時序、血糖、近期鎮靜藥與生命徵象；持續觀察意識變化。","疑吞嚥障礙時勿先給口服飲食或藥物，不要先當作單純術後譫妄。"],["疑活動性出血或灌流不穩，立即通知外科及院內急救團隊；保留並量測敷料或引流的出血資訊。","回報出血位置、引流量與變化、循環狀態及末次抗凝／抗血小板；依院內流程協助建立靜脈通路、採檢與備血。","不要等新 Hb 才通報；勿自行拔除、夾閉手術引流或決定輸血。"]];const npGuides=[[["低血糖或胰島素與進食不匹配","先量床邊血糖，確認意識與吞嚥；核對末次胰島素、進食／禁食及血糖趨勢。若無法吞嚥或意識改變，立即通知，不口服補糖，依院內低血糖流程。"],["壓力性高血糖或 DKA／HHS","問嘔吐、多尿與近期 SGLT2i；看呼吸及脫水狀況。疑似 DKA 即通知醫師，依流程協助血酮與血氣檢查；不因血糖不高排除。"]],[["量測錯誤或尿路阻塞","先確認量測時間、導尿管是否折彎、尿袋位置；有尿滯留疑慮依流程協助膀胱掃描。"],["低灌流或腎實質損傷","對照血壓、引流量、每小時尿量及基準 Cr；核對造影、藥物與感染。不要只看到少尿就補液；無尿伴惡化或合併危急高鉀時立即通報。"]],[["低鈉：先分辨低張與非低張","核對血糖、血清滲透壓、Na 變化速度；依醫囑收集尿滲透壓、尿鈉並回報體液狀態。"],["高鈉：找自由水流失或供水不足","核對飲水、禁食、尿量和輸液。有抽搐、急性意識改變或快速惡化，立即通報，不自行調整矯正速度。"]],[["高鉀：真性或檢體溶血","核對檢體是否溶血、Cr／尿量及補鉀或 RAASi。依流程協助 ECG；危急數值或 ECG 異常不可等複驗才通報。"],["低鉀：流失、藥物或轉移","確認腸胃流失、利尿劑及補充史；依醫囑核對 Mg、腎功能與 ECG，回報心悸、肌無力或節律異常。"]],[["低容量、低灌流或出血","比對血壓趨勢、末梢灌流、尿量和傷口／引流。懷疑出血或休克先通知外科團隊，不等待完成輸液盤點。"],["體液過多或第三間隙轉移","核對體重、累積 I/O、肺音、SpO₂ 及氧氣需求；回報新喘或低血氧，不用水腫單獨判斷血管內容量。"]],[["代謝性異常：找低灌流等原因","先核對血氣時間與檢體類型，比對 pH、HCO₃⁻、lactate、酮體、Cl 與腎功能；把趨勢及灌流狀況一併回報。"],["呼吸性或混合異常","看呼吸功、氧氣裝置與 PaCO₂ 趨勢，核對鎮靜／鴉片類藥物。通氣惡化、意識改變或休克立即通報。"]],[["低血壓：分辨出血、感染或心因性","在不延誤通報下重測，評估意識、末梢灌流、尿量、傷口和引流；回報發生時間及與術前、術後基準的差異。"],["高血壓：症狀比單一數字重要","核對袖帶、重測血壓、問疼痛及漏藥；胸痛、新神經缺損或肺水腫立即通報，不自行快速降壓。"]],[["新發胸痛：同步考慮 ACS 與其他急症","記錄開始時間、性質、放射及伴隨症狀；立即通知醫師並依院內流程取得 12 導程 ECG，不等 troponin 結果再通報。"],["心律不整：先判斷是否不穩定","同步記錄節律、血壓、暈厥、缺血症狀及氧合；回報新的 ECG 變化與術後出血風險。"]],[["呼吸抑制、肺水腫或吸入／感染","先確認氣道、呼吸功、SpO₂ 趨勢及當時氧氣裝置／流量；核對鎮靜用藥、肺音與輸液平衡。"],["突然低氧：不能漏掉 PE 或氣胸","記錄突發時間、胸痛、單側腿腫及手術／制動情況。急性窘迫或氧氣需求快速上升先啟動院內流程，不等待影像。"]],[["感染來源：傷口、肺、尿路或導管","核對術後天數及體溫趨勢，觀察傷口、引流、呼吸與導管；回報近期抗生素與已取得的檢體。"],["疑敗血症或低灌流","低血壓、新混亂、少尿或器官惡化時立即通報並依院內流程；依醫囑協助採檢，不為等檢體而延誤必要治療。"]],[["先找立即可逆原因或中風","先確認呼吸、氧合及床邊血糖；問最後正常時間，檢視局部神經缺損。新發缺損或意識下降立即通報。"],["辨識譫妄及誘因","向照護者核對原本認知與波動，依院內流程用適用工具評估；同步核對用藥、感染、疼痛及尿滯留。"]],[["活動性出血：先看病況及趨勢","查看傷口、敷料及引流量／顏色，核對血壓、心率、末梢灌流及 Hb 趨勢。疑持續出血先通知外科，不等 Hb 回報。"],["稀釋或其他貧血原因","若病況允許，核對採血時間、輸液量、術前 Hb、抗凝與抗血小板藥物；回報變化及症狀，不單用 Hb 判定輸血。"]]];const common=['新發意識下降、抽搐或神經缺損','急性胸痛或呼吸窘迫','疑活動性出血、休克或低灌流','氧氣需求急遽增加','其他臨床急速惡化或照護人員高度疑慮'];function checks(id,arr){$(id).replaceChildren(...arr.map(t=>{let l=document.createElement('label');l.className='check';let i=document.createElement('input');i.type='checkbox';i.addEventListener('change',update);l.append(i,document.createTextNode(t));return l}))}function list(id,s){$(id).replaceChildren(...s.split('|').map(t=>{let l=document.createElement('li');l.textContent=t;return l}))}function selected(id){return [...$(id).querySelectorAll('input:checked')].map(x=>x.parentElement.textContent)}function val(id){return $(id).value.trim()}function num(id){return val(id)===''?null:Number(val(id))}function reading(id){const x=$(id),n=num(id);return x.validity.valid&&Number.isFinite(n)?n:null}
+const VITAL_RULES=[['sbp',x=>x<90,'SBP <90'],['hr',x=>x>=130||x<=40,'心率顯著異常'],['rr',x=>x>=30||x<=8,'呼吸速率顯著異常'],['spo',x=>x<90,'SpO2 <90%']];
 function hasEntry(id){return val(id)!==''||$(id).validity.badInput}
 function estimatedMap(){const s=reading('sbp'),d=reading('dbp');return s!==null&&d!==null&&s>d?d+(s-d)/3:null}
 const fmtMap=v=>Number(v.toFixed(2));
@@ -236,7 +278,18 @@ function mapState(){
 }
 function mapText(m){return m.v===null?'未填（'+m.label+'）':(m.label==='實測'?fmtMap(m.v):Math.round(m.v))+' mmHg（'+m.label+'）'+(m.est!=null?'；估算 '+Math.round(m.est)+' mmHg':'')+(m.warning||'')}
 function vitalSummary(){
- return vital.map(([id,t])=>id==='map'?'MAP '+mapText(mapState()):t+' '+(val(id)||'未填')).join('；');
+ const m=mapState();
+ return vital.map(([id,t])=>{
+  if(id==='map'){
+   if(m.v===null)return 'MAP 未填（'+m.label+'）';
+   const low=m.v<65?'⚠':'';
+   return m.label==='實測'?low+'MAP '+fmtMap(m.v)+' mmHg（實測'+(m.est!=null?'，估算 '+Math.round(m.est):'')+(m.warning?'，請核對 SBP／DBP':'')+'）':low+'MAP '+Math.round(m.v)+' mmHg（估算'+(low&&Math.round(m.v)>=65?'，未進位 '+m.v.toFixed(2):'')+'）';
+  }
+  const name=t.split(' ')[0],unit=(t.match(/\(([^)]+)\)/)||[])[1]||'',v=val(id);
+  if(!v)return name+' 未填';
+  const rule=VITAL_RULES.find(r=>r[0]===id),bad=rule&&num(id)!==null&&rule[1](num(id));
+  return (bad?'⚠':'')+name+' '+v+(unit==='%'?'%':' '+unit);
+ }).join('；');
 }
 function showFollowup(i){
  const links=followupLinks[i],box=$('followup-links');
@@ -254,10 +307,10 @@ function showDifferential(i){
   label.textContent=title;li.append(label,document.createTextNode(text));return li;
  }));
 }
-function update(){const m=mapState(),est=estimatedMap();$('map-est').textContent=est===null?'—（需同一次的有效 SBP、DBP）':Math.round(est)+' mmHg';$('map-used').textContent='採用 MAP：'+mapText(m);let alerts=[...selected('global'),...selected('flags')];let rules=[['sbp',x=>x<90,'SBP <90'],['hr',x=>x>=130||x<=40,'心率顯著異常'],['rr',x=>x>=30||x<=8,'呼吸速率顯著異常'],['spo',x=>x<90,'SpO2 <90%']];for(const [id,f,t] of rules){if(num(id)!==null&&f(num(id)))alerts.push(t)}if(m.v!==null&&m.v<65)alerts.push('MAP <65（'+m.label+(m.label!=='實測'&&Math.round(m.v)>=65?'，未進位 '+m.v.toFixed(2):'')+'）');const missing=vital.filter(([id])=>!['map','dbp'].includes(id)&&(num(id)===null||!$(id).checkValidity())).map(([,t])=>t.split(' ')[0]);if(m.v===null||m.warning)missing.push('血壓／MAP');if(!$('reviewed').checked)missing.push('共同紅旗確認');if(!$('modreview').checked)missing.push('模組紅旗確認');let incomplete=missing.length>0;let status=$('status');status.className='status sticky '+(alerts.length?'red':incomplete?'neutral':'amber');status.textContent=alerts.length?'紅燈｜立即通知醫師／依院內緊急流程：'+alerts.join('；'):incomplete?'資料不足｜尚未完成評估，不能排除急症。待補：'+missing.join('、')+'。':'黃燈｜目前未勾選危急警訊；仍須依問題、趨勢及臨床判斷安排醫師評估。';status.classList.toggle('case-active',!!demoDraft);return status.textContent}for(const [id,t,min,max] of vital){let l=document.createElement('label');l.textContent=t;let i=document.createElement('input');Object.assign(i,{id,type:'number',min,max,step:'any',placeholder:'未評估',inputMode:'decimal'});i.addEventListener('input',update);l.append(i);$('vitals').append(l);if(id==='dbp'){const box=document.createElement('div'),cap=document.createElement('span'),out=document.createElement('output');box.className='est-field';cap.id='map-est-label';cap.textContent='估算 MAP (mmHg，自動計算)';out.id='map-est';out.htmlFor='sbp dbp';out.setAttribute('aria-labelledby','map-est-label');box.append(cap,out);$('vitals').append(box)}}checks('global',common);for(const id of ['reviewed','modreview'])$(id).addEventListener('change',update);M.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0')+' '+m[0];b.onclick=()=>selectModule(i);$('buttons').append(b)});function choose(i){idx=i;let m=M[i];[...$('buttons').children].forEach((b,j)=>b.className=j===i?'active':'secondary');$('modtitle').textContent=m[0];$('specialty').textContent='建議科別：'+m[1];checks('flags',m[2].split('|'));checks('checks',m[3].split('|'));const delirium=$('delirium-tools');delirium.hidden=i!==10;delirium.querySelectorAll('details').forEach(d=>{d.open=false});showDifferential(i);showFollowup(i);['first','report','avoid'].forEach((k,j)=>{$('preconsult-'+k).textContent=preconsultSteps[i][j]});list('action',m[5]);$('timing').textContent=m[6];$('modreview').checked=false;$('caseanswer').textContent='';$('output').value='';invalidateSummary(true);update()}$('generate').onclick=()=>{let m=M[idx];$('output').value='S｜'+m[0]+'：'+(val('problem')||'未填')+'\n急迫性：'+update()+'\nB｜手術：'+(val('operation')||'未填')+'\n病史及用藥：'+(val('history')||'未填')+'\nA｜生命徵象：'+vitalSummary()+'\n檢驗：'+(val('labs')||'未填')+'\n已收集項目：'+(selected('checks').join('；')||'未勾選')+'\n處置及反應：'+(val('done')||'未填')+'\nR｜建議科別：'+m[1]+'\n會診目的：'+(val('request')||'待確認')+'\n請醫師確認評估及處置計畫。';};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());$('copymsg').textContent='已複製'}catch(e){if(!canExport())return;if(demoDraft&&!val('output').startsWith(DEMO_LABEL))$('output').value=exportText();$('output').select();$('copymsg').textContent='請手動複製選取的摘要'}};function clear(){document.querySelectorAll('input,textarea').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});$('caseanswer').textContent='';invalidateSummary(true);update()}$('reset').onclick=()=>{if(!confirm(demoDraft?'確定清除所有資料？示範病例與先前保存的草稿會一併清除。':'確定清除所有資料？'))return;if(demoDraft){demoDraft=null;$('case-mode').hidden=true;$('casebtn').textContent='載入本模組示範病例'}clear()};
+function update(){const m=mapState(),est=estimatedMap();$('map-est').textContent=est===null?'—（需同一次的有效 SBP、DBP）':Math.round(est)+' mmHg';$('map-used').textContent='採用 MAP：'+mapText(m);let alerts=[...selected('global'),...selected('flags')];for(const [id,f,t] of VITAL_RULES){if(num(id)!==null&&f(num(id)))alerts.push(t)}if(m.v!==null&&m.v<65)alerts.push('MAP <65（'+m.label+(m.label!=='實測'&&Math.round(m.v)>=65?'，未進位 '+m.v.toFixed(2):'')+'）');const missing=vital.filter(([id])=>!['map','dbp'].includes(id)&&(num(id)===null||!$(id).checkValidity())).map(([,t])=>t.split(' ')[0]);if(m.v===null||m.warning)missing.push('血壓／MAP');if(!$('reviewed').checked)missing.push('共同紅旗確認');if(!$('modreview').checked)missing.push('模組紅旗確認');let incomplete=missing.length>0;let status=$('status');status.className='status sticky '+(alerts.length?'red':incomplete?'neutral':'amber');status.textContent=alerts.length?'紅燈｜立即通知醫師／依院內緊急流程：'+alerts.join('；'):incomplete?'資料不足｜尚未完成評估，不能排除急症。待補：'+missing.join('、')+'。':'黃燈｜目前未勾選危急警訊；仍須依問題、趨勢及臨床判斷安排醫師評估。';status.classList.toggle('case-active',!!demoDraft);return status.textContent}for(const [id,t,min,max] of vital){let l=document.createElement('label');l.textContent=t;let i=document.createElement('input');Object.assign(i,{id,type:'number',min,max,step:'any',placeholder:'未評估',inputMode:'decimal'});i.addEventListener('input',update);l.append(i);$('vitals').append(l);if(id==='dbp'){const box=document.createElement('div'),cap=document.createElement('span'),out=document.createElement('output');box.className='est-field';cap.id='map-est-label';cap.textContent='估算 MAP (mmHg，自動計算)';out.id='map-est';out.htmlFor='sbp dbp';out.setAttribute('aria-labelledby','map-est-label');box.append(cap,out);$('vitals').append(box)}}checks('global',common);for(const id of ['reviewed','modreview'])$(id).addEventListener('change',update);M.forEach((m,i)=>{let b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0')+' '+m[0];b.onclick=()=>selectModule(i);$('buttons').append(b)});function choose(i){idx=i;let m=M[i];[...$('buttons').children].forEach((b,j)=>b.className=j===i?'active':'secondary');$('modtitle').textContent=m[0];$('specialty').textContent='建議科別：'+m[1];checks('flags',m[2].split('|'));checks('checks',m[3].split('|'));const delirium=$('delirium-tools');delirium.hidden=i!==10;delirium.querySelectorAll('details').forEach(d=>{d.open=false});showDifferential(i);showFollowup(i);['first','report','avoid'].forEach((k,j)=>{$('preconsult-'+k).textContent=preconsultSteps[i][j]});list('action',m[5]);$('timing').textContent=m[6];$('modreview').checked=false;$('caseanswer').textContent='';$('output').value='';invalidateSummary(true);update()}$('generate').onclick=()=>{$('output').value=buildSbar()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());$('copymsg').textContent='已複製'}catch(e){if(!canExport())return;if(demoDraft&&!val('output').startsWith(DEMO_LABEL))$('output').value=exportText();$('output').select();$('copymsg').textContent='請手動複製選取的摘要'}};function clear(){document.querySelectorAll('input,textarea').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});$('caseanswer').textContent='';resetConsult();invalidateSummary(true);update()}$('reset').onclick=()=>{if(!confirm(demoDraft?'確定清除所有資料？示範病例與先前保存的草稿會一併清除。':'確定清除所有資料？'))return;if(demoDraft){demoDraft=null;$('case-mode').hidden=true;$('casebtn').textContent='載入本模組示範病例'}clear()};
 
 let generatedSnapshot=null, generatedText='', summaryStale=false;
-const sourceSnapshot=()=>JSON.stringify([idx,...Array.from(document.querySelectorAll('main input,main textarea:not(#output)'),x=>x.type==='checkbox'?x.checked:[x.value,x.validity.badInput])]);
+const sourceSnapshot=()=>JSON.stringify([idx,...Array.from(document.querySelectorAll('main input,main select,main textarea:not(#output)'),x=>x.type==='checkbox'?x.checked:[x.value,x.validity.badInput])]);
 function invalidateSummary(discard){
  if(discard){generatedSnapshot=null;generatedText='';summaryStale=false}
  else if(generatedSnapshot!==null){summaryStale=true}
@@ -271,6 +324,7 @@ function showSummaryState(){
  const state=$('summary-state');
  const changed=generatedSnapshot!==null&&(summaryStale||sourceSnapshot()!==generatedSnapshot);
  state.dataset.stale=String(changed);
+ refreshPreview(changed);
  state.textContent=changed?'評估資料已變更。請重新產生 SBAR，再核對後複製或列印。':canExport()?'摘要已產生。交班前請核對內容與目前急迫性。':'請先產生 SBAR 摘要。';
 }
 const doGenerate=$('generate').onclick;
@@ -302,8 +356,9 @@ function preparePrint(){
  notice.textContent=ready?urgency:'尚無最新摘要。請回網頁重新產生 SBAR，核對後再列印。';
  notice.dataset.urgent=String(ready&&urgency.startsWith('紅燈'));
  summary.hidden=!ready;
- summary.textContent=ready?exportText():'';
- $('print-mode').hidden=!demoDraft;
+ renderSbar(summary,ready?exportText():'');
+ notice.hidden=ready&&/^急迫性：/m.test(exportText());
+ $('print-mode').hidden=true;
  $('print-mode').textContent=demoDraft?DEMO_LABEL:'';
 
 }
@@ -312,7 +367,7 @@ window.addEventListener('beforeprint',preparePrint);
 for(const type of ['input','change']){
  document.querySelector('main').addEventListener(type,e=>{
   if(e.target===$('output')){$('copymsg').textContent='';showSummaryState()}
-  else if(e.target.matches('input, textarea')&&generatedSnapshot!==null&&sourceSnapshot()!==generatedSnapshot)invalidateSummary(false);
+  else if(e.target.matches('input, select, textarea')&&generatedSnapshot!==null&&sourceSnapshot()!==generatedSnapshot)invalidateSummary(false);
  });
 }
 // Original teaching narratives are paired with explicitly fictional bedside data.
@@ -331,18 +386,19 @@ const DEMO_DATA=[
  ['腹部手術／術後第 1 天',[90,65,124,24,95,36.7],'傷口引流轉為血性且較前增加。','Hb 11 → 7.2 g/dL；凝血檢驗尚未取得。']
 ];
 let demoDraft=null;
-const draftFields=()=>Array.from(document.querySelectorAll('main input, main textarea'));
+const draftFields=()=>Array.from(document.querySelectorAll('main input, main select, main textarea'));
 const baseChoose=choose;
 choose=function(i){
  baseChoose(i);
+ resetConsult();
  [...$('buttons').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  if(demoDraft)populateDemo();
  syncMindmap(i);
 };
 function selectModule(i){
  if(i===idx)return true;
- const dirty=!demoDraft&&(val('output')||$('modreview').checked||selected('flags').length||selected('checks').length);
- if(dirty&&!confirm('切換模組會清除本模組已勾選的項目及已產生的 SBAR 摘要（生命徵象與 SBAR 欄位會保留）。是否繼續？'))return false;
+ const dirty=!demoDraft&&(val('output')||val('consult-spec')||$('modreview').checked||selected('flags').length||selected('checks').length);
+ if(dirty&&!confirm('切換模組會清除本模組已勾選的項目、會診科別與目的，以及已產生的 SBAR 摘要（生命徵象與其他 SBAR 欄位會保留）。是否繼續？'))return false;
  choose(i);return true;
 }
 function populateDemo(){
@@ -381,12 +437,102 @@ $('case-exit').onclick=()=>{
  const draft=demoDraft;
  demoDraft=null;
  choose(draft.idx);
- draftFields().forEach((x,i)=>{if(x.type==='checkbox')x.checked=draft.fields[i];else x.value=draft.fields[i]});
+ draftFields().forEach((x,i)=>{if(x.type==='checkbox')x.checked=draft.fields[i];else x.value=draft.fields[i];if(x.id==='consult-spec')syncConsult()});
  ({generatedSnapshot,generatedText,summaryStale}=draft);
  $('case-mode').hidden=true;
  $('casebtn').textContent='載入本模組示範病例';
  update();showSummaryState();$('casebtn').focus();
 };
+// ---- Consult specialty and purpose are chosen as a pair: purposes are listed per specialty, per module. ----
+const CONSULT=[
+ [['新陳代謝科',['反覆低血糖：請協助檢視並調整胰島素與降血糖藥物方案','持續高血糖控制不佳：請協助圍手術期血糖控制方案','疑似 DKA／HHS：請協助評估與後續處置']],['一般內科',['血糖異常合併其他內科問題：請協助整體評估並釐清誘因','疑似 DKA／HHS：請協助評估與後續處置']]],
+ [['腎臟科',['AKI（Cr 上升或少尿）：請協助評估病因與腎臟保護處置','難治性高鉀、酸中毒或肺水腫：請協助評估是否需腎臟替代治療','腎功能不全：請協助藥物劑量與腎毒性藥物調整']]],
+ [['腎臟科',['低血鈉：請協助釐清病因並建議矯正速度與輸液方案','高血鈉：請協助評估自由水缺失與補充方案','症狀性或快速變化的鈉異常：請協助緊急評估與監測計畫']]],
+ [['腎臟科',['高血鉀：請協助評估病因與降鉀處置，及是否需腎臟替代治療','低血鉀：請協助釐清失鉀原因與補充方案']],['心臟科',['鉀異常合併 ECG 變化或心律不整：請協助心律評估與監測建議']]],
+ [['腎臟科',['體液過多合併少尿或腎功能惡化：請協助評估容量狀態與輸液／利尿方案','輸液方案難以決定：請協助評估容量狀態與輸液計畫']],['心臟科',['疑似心衰竭或肺水腫：請協助評估心臟功能與容量處置']]],
+ [['腎臟科',['代謝性酸中毒：請協助釐清病因與處置，及是否需腎臟替代治療','混合型或原因不明的酸鹼異常：請協助判讀與後續檢查建議']],['胸腔科',['呼吸性酸鹼異常或通氣不足：請協助評估呼吸功能與通氣支持']]],
+ [['一般內科',['低血壓（出血已同步由外科評估）：請協助評估敗血症等內科病因','持續高血壓：請協助評估誘因與降壓藥物調整']],['心臟科',['低血壓疑心因性：請協助評估心臟功能與血行動力學','嚴重高血壓合併胸痛或肺水腫：請協助緊急評估']]],
+ [['心臟科',['疑似急性冠心症或術後心肌損傷：請協助評估 ECG、troponin 與後續處置','新發心律不整：請協助心律評估與治療建議','抗凝／抗血小板用藥：請協助權衡缺血與手術出血風險']]],
+ [['胸腔科',['新發低血氧或氧氣需求增加：請協助評估病因與氧療方案','疑似肺栓塞：請協助評估檢查與治療方向']],['心臟科',['疑似肺水腫或心因性呼吸困難：請協助評估心臟功能與處置']]],
+ [['感染科',['疑似敗血症：請協助感染源評估與抗生素選擇','術後發燒原因不明：請協助鑑別診斷與檢查建議','抗生素治療反應不佳：請協助調整抗生素與療程']],['一般內科',['發燒合併多重內科問題：請協助整體評估（含非感染性原因）']]],
+ [['神經內科',['新發局部神經缺損，疑似中風：請協助緊急評估','疑似癲癇發作：請協助評估與處置','意識改變原因不明：請協助神經學評估']],['一般內科',['譫妄：請協助釐清可逆誘因（藥物、感染、電解質、低氧）與照護建議']]],
+ [['外科（主治／值班醫師）',['疑活動性或術後出血：請立即評估出血來源與是否需介入處置']],['血液科',['凝血異常或血小板低下：請協助評估與血品使用建議','貧血原因不明（疑溶血或造血不足）：請協助鑑別診斷']]]
+];
+const CONSULT_OTHER='__other',CONSULT_ALT='alt:';
+const CONSULT_ALL=['外科（主治／值班醫師）','一般內科','心臟科','胸腔科','腎臟科','感染科','新陳代謝科','神經內科','血液科','腸胃肝膽科','重症醫學科','麻醉科','神經外科','泌尿科','精神科','復健科'];
+const consultOption=(value,text)=>{const o=document.createElement('option');o.value=value;o.textContent=text;return o};
+function syncConsult(){
+ const v=$('consult-spec').value,typed=v===CONSULT_OTHER,other=typed||v.startsWith(CONSULT_ALT),entry=CONSULT[idx].find(([n])=>n===v),purpose=$('consult-purpose');
+ $('consult-other-wrap').hidden=!typed;if(!typed)$('consult-spec-other').value='';
+ purpose.replaceChildren(consultOption('',entry?'請選擇會診目的…':other?'非建議科別：請在說明欄填寫會診目的':'請先選擇會診科別'),...(entry?entry[1].map(t=>consultOption(t,t)):[]));
+ purpose.disabled=!entry;
+ $('request-label').textContent=other?'會診目的（非建議科別，請自行填寫並確認與科別相符）':'補充說明（選填）';
+}
+function resetConsult(){
+ const group=(label,options)=>{const g=document.createElement('optgroup');g.label=label;g.append(...options);return g},suggested=CONSULT[idx].map(([n])=>n);
+ $('consult-spec').replaceChildren(consultOption('','請選擇會診科別…'),group('本模組建議科別',suggested.map(n=>consultOption(n,n))),group('另選其他科別',[...CONSULT_ALL.filter(n=>!suggested.includes(n)).map(n=>consultOption(CONSULT_ALT+n,n)),consultOption(CONSULT_OTHER,'未列出的科別（自行填寫）')]));
+ $('consult-suggest').textContent='本模組建議科別：'+M[idx][1]+'。';
+ syncConsult();
+}
+function consultLines(){
+ const v=val('consult-spec');
+ if(v===CONSULT_OTHER)return ['會診科別：'+(val('consult-spec-other')||'待確認'),'會診目的：'+(val('request')||'待確認')];
+ if(v.startsWith(CONSULT_ALT))return ['會診科別：'+v.slice(CONSULT_ALT.length),'會診目的：'+(val('request')||'待確認')];
+ return ['會診科別：'+(v||'待確認'),'會診目的：'+(val('consult-purpose')||'待確認'),...(val('request')?['補充說明：'+val('request')]:[])];
+}
+$('consult-spec').addEventListener('change',syncConsult);
+// ---- SBAR text + formatted view. The editable text stays the source; the view is parsed from it. ----
+const SBAR_EN={S:'Situation',B:'Background',A:'Assessment',R:'Recommendation'};
+const SBAR_LABELS=new Set(['臨床問題','主要問題／發生時間','手術／術後天數','病史及用藥','生命徵象','檢驗及趨勢','已收集項目','處置及反應','會診科別','會診目的','補充說明']);
+const SBAR_KEY=new Set(['主要問題／發生時間','會診科別','會診目的']);
+const SBAR_EMPTY=new Set(['未填','未勾選','待確認']);
+function buildSbar(){
+ const m=M[idx],f=(id,d)=>val(id)||d||'未填';
+ return ['急迫性：'+update(),'',
+  '【S 現況】','臨床問題：'+m[0],'主要問題／發生時間：'+f('problem'),'',
+  '【B 背景】','手術／術後天數：'+f('operation'),'病史及用藥：'+f('history'),'',
+  '【A 評估】','生命徵象：'+vitalSummary(),'檢驗及趨勢：'+f('labs'),'已收集項目：'+(selected('checks').join('；')||'未勾選'),'處置及反應：'+f('done'),'',
+  '【R 建議】',...consultLines(),'','請醫師確認評估及處置計畫。'].join('\n');
+}
+function renderSbar(box,text){
+ box.replaceChildren();
+ let card=null,valueEl=null;
+ const add=(parent,tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;parent.append(e);return e};
+ const chips=(parent,items,forceCls)=>{const ul=add(parent,'ul','sb-chips');items.map(t=>t.trim()).filter(Boolean).forEach(t=>{add(ul,'li',forceCls||(t.startsWith('⚠')?'sb-alert':t.includes('未填')?'sb-empty':''),t)})};
+ for(const raw of text.split('\n')){
+  const line=raw.trim();
+  if(!line){valueEl=null;continue}
+  if(line===DEMO_LABEL){add(box,'p','sb-demo',line);continue}
+  const head=line.match(/^【([SBAR])\s*(.*)】$/);
+  if(head){card=add(box,'section','sb-card');card.dataset.part=head[1];const h=add(card,'h3');add(h,'span','sb-letter',head[1]);add(h,'span',null,head[2]);add(h,'small',null,SBAR_EN[head[1]]);valueEl=null;continue}
+  const k=line.indexOf('：'),label=k>0?line.slice(0,k):'',value=line.slice(k+1).trim();
+  if(label==='急迫性'){
+   const cut=value.indexOf('｜'),level=cut>0?value.slice(0,cut):value,rest=cut>0?value.slice(cut+1):'';
+   const bar=add(box,'div','sb-urgency'),red=level.startsWith('紅燈');
+   bar.dataset.level=red?'red':level.startsWith('黃燈')?'amber':'neutral';
+   add(bar,'strong','sb-level',level);
+   const c=red?rest.indexOf('：'):rest.indexOf('待補：');
+   if(c<0)add(bar,'span','sb-msg',rest);
+   else if(red){add(bar,'span','sb-msg',rest.slice(0,c));chips(bar,rest.slice(c+1).split('；'))}
+   else{add(bar,'span','sb-msg',rest.slice(0,c)+'待補：');chips(bar,rest.slice(c+3).replace(/。$/,'').split('、'),'sb-empty')}
+   valueEl=null;continue;
+  }
+  if(SBAR_LABELS.has(label)){
+   const row=add(card||box,'div','sb-row');add(row,'span','sb-label',label);
+   if(SBAR_KEY.has(label))row.dataset.key='';
+   if(label==='生命徵象'||(label==='已收集項目'&&!SBAR_EMPTY.has(value))){chips(row,value.split('；'));valueEl=null}
+   else{valueEl=add(row,'span','sb-value',value);if(SBAR_EMPTY.has(value))valueEl.classList.add('sb-empty')}
+   continue;
+  }
+  if(valueEl){valueEl.classList.remove('sb-empty');valueEl.append(document.createElement('br'),line)}
+  else add(card||box,'p','sb-note',line);
+ }
+}
+function refreshPreview(stale){
+ const t=val('output'),box=$('sbar-preview');
+ box.hidden=!t;$('sbar-caption').hidden=!t;box.dataset.stale=String(!!stale);
+ renderSbar(box,t);
+}
 // ---- Mind map: built from the same module data (M), so it cannot drift from the modules. ----
 const MM_KINDS=[['flags','危急紅旗',2],['data','重點資料',3],['diff','鑑別診斷',4],['action','處置方向',5],['timing','會診時機',6],['spec','建議科別',1]];
 const mmOpen=new Set();let mmAuto=null,mmFrame=0;
